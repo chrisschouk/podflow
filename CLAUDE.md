@@ -8,7 +8,7 @@ pnpm monorepo workspace containing:
 - `.` (root CLI): TypeScript + ESM built with tsup, Node >= 20. Published on npm as `podflow`.
 - `packages/ui`: Shared Total Audio Promo design system tokens (`tokens.css`), Tailwind preset (`tailwind-preset.cjs`), and React marketing + app primitives.
 - `apps/web`: Next.js App Router web application (`/` landing page hero & interactive simulator, `/dashboard` app shell and opportunities feed). Dev server on port 3005.
-- `web/`: separate Vite + React + Tailwind marketing site (package name `web`, static HTML pages such as `pricing-compare.html` and `proof.html`, deployed via `vercel.json`, uses `@totalaudiopromo/ui`). Run with `pnpm --filter web dev`; its `prebuild` script builds `packages/ui` first. Its README is the untouched Vite template.
+- `web/`: the podflow.cc one-page site (package name `web`), plain HTML in `web/index.html` built with Vite and deployed by Vercel from `main`. Run with `pnpm --filter web dev`. It must only describe what the CLI does today: no benchmarks, testimonials or hosted plan.
 
 ## Commands that matter
 
