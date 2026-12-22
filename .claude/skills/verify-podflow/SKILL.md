@@ -22,7 +22,7 @@ Trap: `pnpm typecheck` checks only the root `src/` (`tsconfig.json` includes `sr
 pnpm --filter @podflow/web build   # next build; lists / and /dashboard/* as static
 ```
 
-`web/` (the Vite site) has its own `prebuild` that builds `packages/ui` first: `pnpm --filter web build`. Not run in the check that wrote this skill.
+`web/` (the podflow.cc page) is plain HTML with no dependency on `packages/ui`: `pnpm --filter web build` writes `web/dist/index.html`.
 
 ## 3. Drive the CLI offline
 
