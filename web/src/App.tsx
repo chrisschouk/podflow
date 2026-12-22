@@ -132,7 +132,7 @@ export function App() {
   const renderFooter = () => (
     <footer className="mt-auto border-t border-white/10 bg-slate-950 py-12 text-slate-400 text-sm">
       <div className="max-w-7xl mx-auto px-4 text-center">
-        <p>© {new Date().getFullYear()} Total Audio Promo Ltd. Open source CLI engine under MIT License.</p>
+        <p>© {new Date().getFullYear()} Chris Schofield, trading as Total Audio Promo. Open source CLI engine under MIT License.</p>
         <p className="mt-2 text-slate-500">
           Built as part of the <a href="https://totalaudiopromo.com" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-white transition-colors">Total Audio Promo</a> suite of developer and marketing tools.
         </p>
