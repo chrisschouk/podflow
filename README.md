@@ -8,28 +8,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org)
 
-**Podcast digests and guest research for music PR.** podflow reads your Apple Podcasts library and RSS feeds, then pulls out guests, episode angles, host matches and ideas worth keeping.
+**Podcast digests and guest research for music PR.** podflow reads your Apple Podcasts library and RSS feeds, then pulls out guests and ideas worth keeping. It works from episode descriptions and the short transcript preview Apple stores, not the audio.
 
 ---
 
-## Workspace Packages
-
-- **`podflow` CLI**: CLI digest tool & native MCP server (`src/cli.ts`, npm package `podflow`).
-- **`@podflow/web`**: Next.js web application (`apps/web`) featuring the interactive pitching simulator, host match scoring cards, and PR roster dashboard.
-- **`@totalaudiopromo/ui`**: Total Audio Promo shared design system (`packages/ui`) with Studio Purple (`#A855F7`) theme tokens, Tailwind presets, and React components.
-
----
-
-## Web App Quick Start
-
-```bash
-pnpm install
-pnpm --filter @podflow/web dev    # starts Next.js dev server on port 3010
-```
-
----
-
-## Quick Start (CLI)
+## Quick start
 
 ```bash
 npx podflow init                          # create config
@@ -114,7 +97,7 @@ costs pennies per episode, same as `digest`.
 
 ## Why podflow?
 
-- **Local first.** Reads the Apple Podcasts database on your Mac, with an optional web dashboard.
+- **Local first.** Reads the Apple Podcasts database on your Mac, with an optional local dashboard (`podflow ui`).
 - **Your AI key, your choice.** Supports OpenRouter (default), Anthropic, OpenAI, Google, and Ollama (local, free).
 - **Incremental.** Only processes new episodes. Run it weekly, costs pennies.
 - **Configurable interests.** Scores everything against what matters to *you*.
@@ -124,9 +107,9 @@ costs pennies per episode, same as `digest`.
 1. Reads the Apple Podcasts SQLite database & RSS feeds
 2. Prioritises episodes by podcast tier (you configure which podcasts matter)
 3. Batches episodes and sends to your chosen AI provider
-4. Extracts guests, ideas, people mentioned, and host match relevance scores
+4. Extracts guests, ideas and people mentioned, and scores each episode against your interests
 5. Caches results incrementally (interrupted runs resume)
-6. Generates a markdown digest & powers the Podflow web pitching dashboard
+6. Generates a markdown digest
 
 ## Configuration
 

@@ -1,22 +1,21 @@
 # podflow
 
-AI-powered podcast digest CLI and podcast guest pitching platform for music PR. Extracts guests, ideas, and interview insights from podcast libraries using Claude/OpenAI/Gemini/Ollama. Part of the Total Audio Promo agent-native suite: TAP (`totalaudiopromo.com`) is the flagship product, and Podflow shares the TAP UI architecture, design tokens (`@totalaudiopromo/ui`), and Studio Purple identity.
+AI-powered podcast digest CLI for music PR. Extracts guests, ideas, and interview insights from podcast libraries using Claude/OpenAI/Gemini/Ollama. Part of the Total Audio Promo agent-native suite: TAP (`totalaudiopromo.com`) is the flagship product, and Podflow shares the TAP UI architecture, design tokens (`@totalaudiopromo/ui`), and Studio Purple identity.
 
 ## Stack & Architecture
 
 pnpm monorepo workspace containing:
 - `.` (root CLI): TypeScript + ESM built with tsup, Node >= 20. Published on npm as `podflow`.
-- `packages/ui`: Shared Total Audio Promo design system tokens (`tokens.css`), Tailwind preset (`tailwind-preset.cjs`), and React marketing + app primitives.
-- `apps/web`: Next.js App Router web application (`/` landing page hero & interactive simulator, `/dashboard` app shell and opportunities feed). Dev server on port 3005.
+- `packages/ui`: Shared Total Audio Promo design system tokens (`tokens.css`), Tailwind preset (`tailwind-preset.cjs`), and React marketing + app primitives. Nothing in this repo imports it any more.
 - `web/`: the podflow.cc one-page site (package name `web`), plain HTML in `web/index.html` built with Vite and deployed by Vercel from `main`. Run with `pnpm --filter web dev`. It must only describe what the CLI does today: no benchmarks, testimonials or hosted plan.
 
 ## Commands that matter
 
 ```bash
 pnpm dev                      # run CLI directly via tsx
-pnpm --filter @podflow/web dev # run Next.js web application on port 3005
+pnpm --filter web dev         # run the website
 pnpm build                    # compile the CLI to dist/ via tsup
-pnpm typecheck                # typecheck root CLI, packages/ui, and apps/web
+pnpm typecheck                # typecheck the root CLI only
 pnpm test                     # vitest run
 ```
 
@@ -26,7 +25,7 @@ CLI commands (via `podflow <cmd>`):
 - `subs`: list subscriptions
 - `stats`: cache statistics
 - `schedule`: install/remove a macOS launchd weekly digest job with push notification
-- `ui`: start the interactive local dashboard server (`--port`, default 3010; this is the CLI dashboard, not `apps/web`)
+- `ui`: start the interactive local dashboard server (`--port`, default 3010; this is separate from the website in `web/`)
 - `import <path>`: import podcast RSS feeds from an OPML file (needs `podflow init` first)
 - `mcp`: start the MCP server (stdio); entry point is `src/cli.ts`, so agents connect via stdio
 
