@@ -1,6 +1,6 @@
 ---
 name: verify-podflow
-description: Prove a podflow change works. Runs typecheck across every workspace, the vitest suite, the tsup build, then drives the built CLI (digest dry run against a local RSS feed, OPML import) and the MCP server over stdio against a throwaway HOME. Use after any change under src/, packages/ui or apps/web, and before opening a PR.
+description: Prove a podflow change works. Runs typecheck across every workspace, the vitest suite, the tsup build, then drives the built CLI (digest dry run against a local RSS feed, OPML import) and the MCP server over stdio against a throwaway HOME. Use after any change under src/, packages/ui or web, and before opening a PR.
 ---
 
 Facts about the repo (stack, commands, layout) are in `CLAUDE.md`. This is the order to run things in and what good output looks like. CI runs `typecheck`, `test`, `build` on Node 20 and 22 (`.github/workflows/ci.yml`).
@@ -9,20 +9,18 @@ Facts about the repo (stack, commands, layout) are in `CLAUDE.md`. This is the o
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm -r --if-present typecheck   # root CLI, packages/ui, apps/web
+pnpm -r --if-present typecheck   # root CLI, packages/ui
 pnpm test                        # vitest; 39 tests in src/ai/__tests__/extractor.test.ts
 pnpm build                       # tsup to dist/, ends "Build success"
 ```
 
-Trap: `pnpm typecheck` checks only the root `src/` (`tsconfig.json` includes `src`). A change in `packages/ui` or `apps/web` passes it untouched. Use the `-r` form above.
+Trap: `pnpm typecheck` checks only the root `src/` (`tsconfig.json` includes `src`). A change in `packages/ui` passes it untouched. Use the `-r` form above.
 
-## 2. Web, only if you touched `apps/web` or `packages/ui`
+## 2. Web, only if you touched `web`
 
 ```bash
-pnpm --filter @podflow/web build   # next build; lists / and /dashboard/* as static
+pnpm --filter web build   # vite; writes web/dist/index.html
 ```
-
-`web/` (the podflow.cc page) is plain HTML with no dependency on `packages/ui`: `pnpm --filter web build` writes `web/dist/index.html`.
 
 ## 3. Drive the CLI offline
 
