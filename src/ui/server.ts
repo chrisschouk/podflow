@@ -7,7 +7,17 @@ import { isAvailable } from '../db/apple-podcasts.js';
 import { DASHBOARD_HTML } from './dashboardHtml.js';
 
 export function startServer(port = 3010): void {
+  // The dashboard has no login: answer only pages of this computer.
+  const hosts = [`localhost:${port}`, `127.0.0.1:${port}`];
+  if (port === 80) hosts.push('localhost', '127.0.0.1');
+  const origins = hosts.map((h) => `http://${h}`);
   const server = http.createServer((req, res) => {
+    const { host = '', origin } = req.headers;
+    if (!hosts.includes(host) || (origin && !origins.includes(origin))) {
+      res.writeHead(403, { 'Content-Type': 'text/plain' });
+      res.end('Forbidden');
+      return;
+    }
     const url = new URL(req.url || '', `http://${req.headers.host}`);
     
     // Serve HTML Dashboard
@@ -121,7 +131,7 @@ export function startServer(port = 3010): void {
     res.end('Not Found');
   });
 
-  server.listen(port, () => {
+  server.listen(port, '127.0.0.1', () => {
     console.log(`\n🚀 Podflow Dashboard running at: http://localhost:${port}\n`);
     openBrowser(`http://localhost:${port}`);
   });
